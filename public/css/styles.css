@@ -1,36 +1,15 @@
-html,
+:root {
+  --atlas-navy: #1e3a8a;
+  --atlas-blue: #3b82f6;
+  --atlas-black: #0b0b0d;
+}
+/* branding colours for the atlas training website. These are used in the css file to style the website. The colors are defined in the :root selector so that they can be used throughout the css file. The colors are defined as variables so that they can be easily changed in one place if needed. */
+
 body {
-    width: 90%;
-    margin: 0 auto;
-    padding: 0px;
+  font-family: 'Montserrat', sans-serif;
 }
 
-nav ul {
-    list-style: none;
-    padding-left: 0;
+h1, h2, h3 {
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
 }
-
-nav li {
-    display: inline;
-
-}
-
-.active {
-    color: white;
-    background-color: green;
-    padding: 0.5em;
-}
-
-nav ul li a:hover {
-    color: white;
-    background-color: rgb(100, 0, 27);
-}
-
-p {
-    color: blue;
-}
-
-
-
-
-
