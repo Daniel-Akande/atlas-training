@@ -1,16 +1,21 @@
+<main class="container py-4"> {{!--class that centers the content and adds padding to the top and bottom of the page of size 4--}} 
+  <h1 class="mb-4">Shop</h1> {{!-- heading with a bottom margin of size 4--}}
 
-<main>
-  <h1>Shop</h1>
-
-  {{#each products}}
-    <article>
-      <img src="{{image}}" alt="{{alt}}" width="300">
-      <h2>{{name}}</h2>
-      <p>Product ID: {{id}}</p>
-      <p>Category: {{category}}</p>
-{{!-- note euro is a helper function that formats the price as a euro currency string --}}
-      <p>Price: {{euro price}}</p>
-      <button type="button" data-add-to-cart="{{id}}">Add to cart</button>
-    </article>
-  {{/each}}
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4"> {{!-- row starts with a grid row and sets the number of columns for different screen sizes (1 column for extra small screens, 2 columns for small screens, and 4 columns for large screens) and adds a gap of size 4 between the columns--}}
+    {{#each products}} {{!-- produccts is the array of products that is passed to the template and each product is rendered as a card--}}
+      <div class="col">{{!-- each product has its own column. No need to worry about the number of columns, as it is handled by the row-cols-* classes above--}}
+        <article class="card h-100"> {{!-- card is a bootstrap class that creates a card and h-100 makes the card take up the full height of its parent container so that if another card had a shorter height, the cards would still be the same height --}}
+          <img src="{{image}}" class="card-img-top" alt="{{alt}}"> {{!-- image is the product image and alt is the alt text for the image. card-img-top is a bootstrap class that makes the image appear at the top of the card --}}
+          <div class="card-body d-flex flex-column"> {{!-- card body adds padding and spacing inside the card. flex column stacks the elements vertically and d-flex makes the card body a flex container so that the button can be pushed to the bottom of the card --}}
+            <p class="small text-uppercase text-body-secondary mb-1">{{category}}</p> {{!-- text body-secondary is a bootstrap class that makes the text a lighter color and mb-1 adds a bottom margin of size 1. Category is the product category and is displayed in uppercase letters --}}
+            <h2 class="h5 card-title"><a href="/product/{{id}}">{{name}}</a></h2>
+            {{!-- note euro is a helper function that formats the price as a euro currency string --}}
+            <p class="fs-5 fw-bold">{{euro price}}</p> {{!-- fs-5 is a bootstrap class that makes the font size 5 and fw-bold makes the font weight bold.--}}
+            <button type="button" class="btn btn-primary mt-auto" data-add-to-cart="{{id}}">Add to cart</button> {{!-- mt-auto pushes the button to the bottom of the card body. data-add-to-cart stores the product ID on the button. Only link to Html and cart code--}}
+            <p class="small mt-2 mb-0" data-cart-message></p>
+          </div>
+        </article>
+      </div>
+    {{/each}}
+  </div>
 </main>
