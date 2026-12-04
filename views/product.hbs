@@ -1,13 +1,18 @@
-<main>
+<main class="container py-4"> {{!--class that centers the content and adds padding to the top and bottom of the page of size 4--}}
+  <a href="/shop" class="d-inline-block mb-3">&larr; Back to the shop</a> {{!-- link that takes the user back to the shop page. d-inline-block makes the link an inline block element and mb-3 adds a bottom margin of size 3--}}
 
+  <article class="row g-4 align-items-center"> {{!-- article is a bootstrap class that creates a row with a gap of size 4 between them and centers the text vertically beside the image--}}
+    <div class="col-12 col-md-6"> {{!-- col 12 means each column is full width on a phone screen and col-md-6 means half width on a medium screen. --}}
+      <img src="{{product.image}}" class="img-fluid rounded" alt="{{product.alt}}">{{!-- img-fluid makes the image responsive and rounded adds rounded corners to the image. alt is the alt text for the image --}}
+    </div>
 
-  <article>
-    <img src="{{product.image}}" alt="{{product.alt}}" width="400">
-    <h1>{{product.name}}</h1>
-    <p>Category: {{product.category}}</p>
-    <p>{{product.description}}</p>
-    <p>Price: {{euro product.price}}</p>
-    <button type="button" data-add-to-cart="{{product.id}}">Add to cart</button>
-    <p data-cart-message aria-live="polite"></p>
+    <div class="col-12 col-md-6">
+      <p class="small text-uppercase text-body-secondary mb-1">{{product.category}}</p>
+      <h1>{{product.name}}</h1>
+      <p class="lead">{{product.description}}</p> {{!-- lead makes the text larger and slihghlt lighter than normal text. Description is the product description and is displayed in a larger font size --}}
+      <p class="fs-3 fw-bold">{{euro product.price}}</p>
+      <button type="button" class="btn btn-primary btn-lg" data-add-to-cart="{{product.id}}">Add to cart</button>
+      <p class="mt-2" data-cart-message aria-live="polite"></p>
+    </div>
   </article>
 </main>
