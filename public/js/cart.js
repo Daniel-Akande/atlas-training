@@ -13,37 +13,51 @@ const CART_KEY = 'cart';
 
 // ---------- HTML templates: change these to restyle the cart page ----------
 
+
 // HTML for one row in the cart. "product" comes from products.json.
+// "qty" is the quantity of that product in the cart.
+// Use the euro() function to format prices.
+// The "Remove" button has a data-remove attribute with the product id.
+// The quantity box has a data-qty attribute with the product id.
+// The "Go to checkout" link goes to /checkout, which you will implement in checkout.html.
+// li class="cart-item" is used in cart.css to style the rows.
+
 function cartItemHTML(product, qty) {
   return `
-    <li class="cart-item">
-      <img src="${product.image}" alt="" width="80" height="80">
-      <div class="cart-item-details">
-        <a href="/product/${product.id}">${product.name}</a>
-        <p class="price">${euro(product.price)} each</p>
+    <li class="cart-item list-group-item"> 
+      <div class="row align-items-center g-3">
+        <div class="col-3 col-md-2">
+          <img src="${product.image}" alt="" class="img-fluid rounded" width="80" height="80"> 
+        </div>
+        <div class="col-9 col-md-4 cart-item-details">
+          <a href="/product/${product.id}">${product.name}</a>
+          <p class="price small text-body-secondary mb-0">${euro(product.price)} each</p>
+        </div>
+        <div class="col-6 col-md-2">
+          <label for="qty-${product.id}" class="form-label small mb-0">Quantity</label>
+          <input type="number" id="qty-${product.id}" class="form-control" min="1" max="99"
+                 value="${qty}" data-qty="${product.id}">
+        </div>
+        <div class="col-3 col-md-2 fw-bold line-total">${euro(product.price * qty)}</div>
+        <div class="col-3 col-md-2">
+          <button type="button" class="btn btn-outline-danger btn-sm" data-remove="${product.id}">
+            Remove <span class="visually-hidden">${product.name}</span>
+          </button>
+        </div>
       </div>
-      <label for="qty-${product.id}">Quantity</label>
-      <input type="number" id="qty-${product.id}" min="1" max="99"
-             value="${qty}" data-qty="${product.id}">
-      <p class="line-total">${euro(product.price * qty)}</p>
-      <button type="button" data-remove="${product.id}">
-        Remove <span class="visually-hidden">${product.name}</span>
-      </button>
     </li>`;
 }
 
-// HTML for the total at the bottom of the cart
 function cartSummaryHTML(total) {
   return `
-    <div class="cart-summary">
-      <p>Total: <strong>${euro(total)}</strong></p>
-      <a href="/checkout" class="checkout-link">Go to checkout</a>
+    <div class="cart-summary d-flex justify-content-between align-items-center">
+      <p class="fs-4 mb-0">Total: <strong>${euro(total)}</strong></p>
+      <a href="/checkout" class="checkout-link btn btn-primary btn-lg">Go to checkout</a>
     </div>`;
 }
 
-// HTML shown when the cart has nothing in it
 function emptyCartHTML() {
-  return `<p>Your cart is empty. <a href="/shop">Visit the shop</a></p>`;
+  return `<p class="lead">Your cart is empty. <a href="/shop">Visit the shop</a></p>`;
 }
 
 // ---------- reading and saving the cart ----------
@@ -140,8 +154,7 @@ async function renderCart() {
     }
   });
 
-  container.innerHTML = `<ul class="cart-list">${rows}</ul>` + cartSummaryHTML(total);
-}
+container.innerHTML = `<ul class="cart-list list-group mb-3">${rows}</ul>` + cartSummaryHTML(total);}
 
 // ---------- listening for clicks and changes ----------
 
