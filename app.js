@@ -63,6 +63,12 @@ app.get('/contact', (req, res) => {
     console.log('contact')
   });
 
+  // about route
+app.get('/about', (req, res) => {
+  const state = { about: true };
+  const head = { title: 'Atlas Training - About us' };
+  res.render('about', { state, head });
+});
 
 // shop route - lists every product
 app.get('/shop', (req, res) => {
