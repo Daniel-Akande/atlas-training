@@ -13,3 +13,10 @@ h1, h2, h3 {
   font-family: 'Oswald', sans-serif;
   text-transform: uppercase;
 }
+
+.hero {
+  background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+              url('/images/atlasTraining.png') center / cover no-repeat;
+}
+
+/* The hero class is used to style the hero section of the website. The background is a linear gradient with a black overlay and an image of the atlas training logo. The background is centered and covers the entire section. The text is white and centered. The padding is added to the top and bottom of the section. The hero section is used on the home page of the website. *
