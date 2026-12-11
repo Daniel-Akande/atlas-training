@@ -5,7 +5,7 @@
     "category": "Membership",
     "description": "Access to all gym facilities for one month.",
     "price": 40,
-    "image": "/images/products/product-1.svg",
+    "image": "/images/atlasTraining.png",
     "alt": "Placeholder image for 1 Month Gym Membership"
   },
   {
@@ -14,7 +14,7 @@
     "category": "Membership",
     "description": "Access to all gym facilities for three months.",
     "price": 110,
-    "image": "/images/products/product-2.svg",
+    "image": "/images/hyrox.png",
     "alt": "Placeholder image for 3 Month Gym Membership"
   },
   {
@@ -23,7 +23,7 @@
     "category": "Membership",
     "description": "Access to all gym facilities for one year.",
     "price": 110.0,
-    "image": "/images/products/product-3.svg",
+    "image": "/images/jacuzzi.png",
     "alt": "Placeholder image for 12 Month Gym Membership"
   },
   {
@@ -32,7 +32,7 @@
     "category": "Membership",
     "description": "Access to 10 spin classes.",
     "price": 60.0,
-    "image": "/images/products/product-4.svg",
+    "image": "/images/spinRoom.png",
     "alt": "Placeholder image for 10 Class Spin Pack"
   },
   {
@@ -41,7 +41,7 @@
     "category": "Classes",
     "description": "One-on-one coaching tailored to your goals and fitness level",
     "price": 35.0,
-    "image": "/images/products/product-5.svg",
+    "image": "/images/hyrox.png",
     "alt": "Placeholder image for Personal Training Session"
   },
   {
@@ -50,7 +50,7 @@
     "category": "Supplements",
     "description": "High-quality whey protein powder for muscle recovery and growth.",
     "price": 29.99,
-    "image": "/images/products/product-6.svg",
+    "image": "/images/whey protein.jpg",
     "alt": "Placeholder image for Whey Protein Powder"
   },
   {
@@ -59,7 +59,7 @@
     "category": "Supplements",
     "description": "High-quality creatine monohydrate for improved athletic performance.",
     "price": 24.99,
-    "image": "/images/products/product-7.svg",
+    "image": "/images/creatine monohydrate.jpg",
     "alt": "Placeholder image for Creatine Monohydrate"
   },
   {
@@ -68,7 +68,7 @@
     "category": "Supplements",
     "description": "Enhance your performance and endurance before each workout.",
     "price": 29.99,
-    "image": "/images/products/product-8.svg",
+    "image": "/images/preworkout.jpg",
     "alt": "Placeholder image for Pre-Workout Supplement"
   }
 

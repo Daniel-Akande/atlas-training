@@ -20,3 +20,9 @@ h1, h2, h3 {
 }
 
 /* The hero class is used to style the hero section of the website. The background is a linear gradient with a black overlay and an image of the atlas training logo. The background is centered and covers the entire section. The text is white and centered. The padding is added to the top and bottom of the section. The hero section is used on the home page of the website. *
+
+/* every product image gets the same shape, whatever size the photo is */
+.card-img-top {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
