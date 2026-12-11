@@ -1,4 +1,74 @@
-<main>
-  <h1>Checkout</h1>
-  <p>Checkout form coming soon.</p>
+<main class="container py-4"> {{!-- class that centers the content and adds padding to the top and bottom of the page of size 4 --}}
+  <h1 class="mb-4">Checkout</h1>
+
+  <p>Not ready yet? <a href="/cart">Review your cart</a></p>
+
+  <form id="checkout-form" class="row g-3">
+    <h2 class="h4 mt-4">Your details</h2>
+
+    <div class="col-md-6"> {{!-- col-md-6 makes the column 6/12 width on medium and larger screens --}}
+      <label for="first-name" class="form-label">First name</label>
+      <input type="text" class="form-control" id="first-name" name="firstName" autocomplete="given-name" required>
+    </div>
+    <div class="col-md-6">
+      <label for="last-name" class="form-label">Last name</label>
+      <input type="text" class="form-control" id="last-name" name="lastName" autocomplete="family-name" required>
+    </div>
+    <div class="col-md-6">
+      <label for="email" class="form-label">Email</label>
+      <input type="email" class="form-control" id="email" name="email" autocomplete="email" required>
+    </div>
+    <div class="col-md-6">
+      <label for="phone" class="form-label">Phone number</label>
+      <input type="tel" class="form-control" id="phone" name="phone" autocomplete="tel" required>
+    </div>
+
+    <h2 class="h4 mt-4">Address</h2>
+
+    <div class="col-12">
+      <label for="address" class="form-label">Address</label>
+      <input type="text" class="form-control" id="address" name="address" autocomplete="street-address" required>
+    </div>
+    <div class="col-md-6">
+      <label for="city" class="form-label">Town or city</label>
+      <input type="text" class="form-control" id="city" name="city" autocomplete="address-level2" required> {{!-- autocomplete="address-level2" tells the browser to autofill the city field with the user's city, if available. --}}
+    </div>
+    <div class="col-md-6">
+      <label for="eircode" class="form-label">Eircode</label>
+      <input type="text" class="form-control" id="eircode" name="eircode" autocomplete="postal-code" required>
+    </div>
+
+    <fieldset class="col-12 mt-4">
+      <legend class="h4">Payment method</legend>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="payment" id="pay-gym" value="gym" checked>
+        <label class="form-check-label" for="pay-gym">Pay at Atlas Training reception</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="payment" id="pay-bank" value="bank">
+        <label class="form-check-label" for="pay-bank">Bank transfer (details sent by email)</label>
+      </div>
+      <p class="form-text">This is a demo shop. Please do not enter any real payment details.</p>
+    </fieldset>
+
+    <div class="col-12">
+      <button type="submit" class="btn btn-primary btn-lg">Place order</button>
+    </div>
+  </form>
+
+  <div id="order-confirmation" class="alert alert-success d-none">
+    <h2 class="h4">Thank you for your order!</h2>
+    <p class="mb-0">This is a demo, so no order was actually placed. Your cart has been emptied. <a href="/shop">Back to the shop</a></p>
+  </div>
+
+  <script>
+    const form = document.getElementById('checkout-form'); // get the form element by its ID
+    form.addEventListener('submit', (event) => {
+      event.preventDefault(); // stops the page reoloading when the form is submitted
+      clearCart(); // call the clearCart function from cart.js to empty the cart
+      form.classList.add('d-none'); // hide the form by adding the d-none class to it
+      const confirmation = document.getElementById('order-confirmation');
+      confirmation.classList.remove('d-none'); // show the order confirmation by removing the d-none class from it
+    });
+  </script>
 </main>
