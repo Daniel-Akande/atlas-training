@@ -70,6 +70,20 @@ app.get('/about', (req, res) => {
   res.render('about', { state, head });
 });
 
+// login route
+app.get('/login', (req, res) => {
+  const state = { login: true };
+  const head = { title: 'Login' };
+  res.render('login', { state, head });
+});
+
+// register route
+app.get('/register', (req, res) => {
+  const state = { register: true };
+  const head = { title: 'Register' };
+  res.render('register', { state, head });
+});
+
 // shop route - lists every product
 app.get('/shop', (req, res) => {
   const state = { shop: true };
